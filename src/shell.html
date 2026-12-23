@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content">
+<title>SpaceBar</title>
+<meta name="description" content="One key. Let go of a star, bend home to the next, and draw a constellation across a living sky.">
+<meta name="theme-color" content="#040a14">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="SpaceBar"><meta property="og:description" content="One key. A living sky. How far can you go?">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+{{CSS}}
+</style>
+</head>
+<body data-s="title">
+<canvas id="sky" aria-label="SpaceBar game" role="img"></canvas>
+
+<div id="hud" aria-hidden="true">
+  <div id="score">0</div>
+  <div id="flow"></div>
+  <div id="clock"></div>
+  <div id="floats"></div>
+</div>
+<div id="place" aria-live="polite"><b></b><i></i></div>
+<div id="hint" aria-live="polite"></div>
+<div id="toasts" aria-live="polite"></div>
+<button id="pauseB" class="ico" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+
+<main id="title">
+  <h1 aria-label="SpaceBar">
+    <svg viewBox="-6 -6 566 100" aria-hidden="true"><g>
+      <path d="M50 15C42 2 12 2 11 21c-1 20 41 17 40 39C50 81 15 81 7 65"/>
+      <path d="M78 78V4h23a21 21 0 0 1 0 42H78"/>
+      <path d="M134 78 163 4l29 74"/>
+      <path d="M268 16a38 38 0 1 0 0 50"/>
+      <path d="M332 4h-40v74h40M292 41h34"/>
+      <path d="M354 78V4h22a18 18 0 0 1 0 36h-22 24a19 19 0 0 1 0 38z"/>
+      <path d="M408 78 437 4l29 74"/>
+      <path d="M486 78V4h23a21 21 0 0 1 0 42h-23 20l25 32"/>
+    </g><circle cx="163" cy="56" r="6"/><circle cx="437" cy="56" r="6"/></svg>
+  </h1>
+  <div id="modes" role="radiogroup" aria-label="Mode"></div>
+  <p id="modeLine"></p>
+  <nav>
+    <button data-open="comets">Comets</button><button data-open="atlas">Atlas</button><button data-open="goals">Goals</button><button data-open="settings">Settings</button>
+  </nav>
+</main>
+
+<section id="final" hidden aria-label="Run finished">
+  <p id="fWhy"></p>
+  <h2 id="fName"></h2>
+  <div id="fScore"></div>
+  <p id="fBest"></p>
+  <p id="fStats"></p>
+  <div id="fBars"></div>
+  <div class="row"><button id="again" class="main">Again<kbd>space</kbd></button><button id="shareB">Share</button><button id="homeB">Home</button></div>
+</section>
+
+<section id="paused" hidden aria-label="Paused">
+  <h2>Paused</h2>
+  <div class="row"><button id="resume" class="main">Resume</button><button id="restartB">Restart</button><button id="quitB">Home</button></div>
+  <p class="dimmed keys"><kbd>Space</kbd> resume <kbd>R</kbd> restart <kbd>F</kbd> full screen</p>
+</section>
+
+<section id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
+  <header><h2 id="sheetT"></h2><span id="sheetX"></span><button id="sheetC" class="ico" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button></header>
+  <div id="sheetB"></div>
+</section>
+<div id="keycap" aria-hidden="true"></div>
+<noscript>SpaceBar needs JavaScript.</noscript>
+<script type="module">
+{{JS}}
+</script>
+</body>
+</html>

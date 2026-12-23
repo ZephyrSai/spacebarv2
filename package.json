@@ -1,0 +1,11 @@
+{
+  "name": "spacebar",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test 'test/*.test.mjs'",
+    "balance": "node test/balance.mjs"
+  }
+}
