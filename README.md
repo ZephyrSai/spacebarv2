@@ -1,67 +1,73 @@
 # SpaceBar
 
-Experimental browser build of a neon orbit-jump arcade game.
+One key. Let go of a star, bend home to the next, and draw a constellation across a living sky.
 
-Live build:
+Play: [zephyrsai.github.io/spacebarv2](https://zephyrsai.github.io/spacebarv2)
 
-- [https://zephyrsai.github.io/spacebarv2](https://zephyrsai.github.io/spacebarv2)
+## How to fly
 
-## What It Is
+- **Press** to let go of a star. The dots show where you would go.
+- **Keep holding** to bend towards the next star. Bending spends *light*, the bar at the bottom.
+- Fly straight through a star's **heart** to earn light and raise your **flow**. Flow multiplies everything.
+- The ring burns down behind you. Leave before it is gone, or your flow halves.
+- A heart with the bar full ignites **Nova**: double points and free bending.
+- Miss, and an **echo** rewinds you. Nothing rewinds a black hole.
 
-`SpaceBar` is a single-file HTML canvas game where you:
+A new region every twelve stars: planets that bend your path, stars that drift, belts, pulsars, black holes, then all of them together. Golden embers are worth triple. Shimmering stars grant a wish.
 
-- launch from orbit to orbit
-- build combo, gravity and fever
-- route through moving targets
-- use gravity assists to and around planets, stars, and rare black holes
-- trigger music-reactive visuals and small replay moments for successful bend landings
+| Mode | |
+| --- | --- |
+| Drift | How far can you go? |
+| Daily | One sky a day, the same for everyone, with your own ghost to race |
+| Rush | Sixty seconds. Hearts buy time |
+| Zen | No score, no end |
+
+Every run folds into a named constellation. The best are kept in your Atlas, where you can play them back as a melody or share them as a picture. Goals, ranks and comets carry on between runs. Stardust is earned by playing; there is nothing to buy.
 
 ## Controls
 
-### Desktop
+| | |
+| --- | --- |
+| Fly | `Space`, `Enter`, click, touch or any gamepad button |
+| Pause | `Esc` or `P` |
+| Restart | `R` |
+| Full screen | `F` (also starts by itself; turn it off in Settings) |
+| Mute | `M` |
 
-- `Space` / `Enter`: start or launch
-- Hold `Space` / `Enter`: temporarily speed up the current orbit
-- Release after holding: launch
-- Hold `Space` / `Enter`: in transit to use gravity to steer towards destination
-- `Esc`: pause
-- `R`: instant restart
-- `Left` / `Right` or `A` / `D`: route choice when a fork is active
+Needs a browser with WebGL 2: any current Chrome, Edge, Safari or Firefox. It installs as an app and works offline.
 
-### Touch
+## How it stays light
 
-- Tap target ring: launch
-- Hold on the playfield: temporarily speed up the current orbit
-- Release after holding: launch
-- Hold on the playfield: in transit to use gravity to steer towards destination
-- Use on-screen `Pause` / `Retry` buttons
+- The sky is a real fluid simulation, solved on the GPU on a grid 128 cells across and stretched smoothly over the screen. The comet stirs it.
+- Everything else is one batch of instanced shapes, one ribbon and 9,000 grains of dust that never leave the GPU.
+- The simulation runs at a fixed 120 steps a second, apart from the picture, so it plays the same on any display.
+- Resolution drops by itself if a machine cannot keep up. Paused means no drawing at all.
+- Music and sound are generated. There are no assets and no dependencies.
 
-## Graphics
+## Working on it
 
-Graphics presets are built into the title screen:
+The game is written in `src/` and joined into one self-contained `index.html`.
 
-- `Minimal`
-- `Low`
-- `Medium`
-- `High`
+```
+npm run build     # writes index.html and sw.js
+npm test          # rules, progress, every hop solvable, long soaks
+npm run balance   # how far players of different skill get
+```
 
-The default is intended to be `High`, and user-selected settings are persisted across refreshes.
+| File | |
+| --- | --- |
+| `src/sim.js`, `src/world.js` | The rules and the course. No drawing, no clock, same result every time |
+| `src/view.js`, `src/gl.js`, `src/looks.js` | Camera and effects, shaders, colours |
+| `src/audio.js` | Music and sound |
+| `src/meta.js`, `src/ui.js` | Progress and saves, screens |
+| `src/main.js` | Input, loop, full screen |
 
-## Current Features
+Open the page with `?lab` for test tools; `test/lab.js` drives the whole page and checks its layout.
 
-- gravity slow-time near strong gravity fields
-- gravity bends paths with acumulated points
-- gravity echo replay at the bottom of the screen after successful bend landings
-- praise popups for strong jumps and slingshot landings
-- per-mode gameplay tuning
-- lives system
-- first-run tutorial
-- mobile/touch support
+The first version is in the history before 3.0.
 
-## Notes
+## Credit
 
-- This project is intentionally self-contained in one HTML file.
-- Audio and rendering are generated in-browser; no external assets are required for the core game.
-- `node_modules` is present only for local tooling support.
+Made with ❤️ by [ZSai](https://github.com/ZephyrSai) from 🇮🇳
 
-## Please fork it and modify it to your heart's content. But please give proper credit. 🫡
+Please fork it and modify it to your heart's content. But please give proper credit. 🫡

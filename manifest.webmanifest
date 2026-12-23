@@ -1,0 +1,11 @@
+{
+  "name": "SpaceBar", "short_name": "SpaceBar", "description": "One key. A living sky.",
+  "start_url": "./", "scope": "./", "id": "./",
+  "display": "fullscreen", "display_override": ["fullscreen", "standalone"], "orientation": "any",
+  "background_color": "#040a14", "theme_color": "#040a14", "categories": ["games"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
